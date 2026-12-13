@@ -1,0 +1,1087 @@
+:root {
+  --bg-app: #f1f5f9;
+  --bg-panel: #ffffff;
+  --border: #e2e8f0;
+  --text-main: #0f172a;
+  --text-muted: #475569;
+  --accent: #c8102e;
+  --accent-dark: #9e0b22;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Roboto', system-ui, -apple-system, sans-serif;
+  background: var(--bg-app);
+  color: var(--text-main);
+}
+
+/* ================= LAYOUT DE LA APP ================= */
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+.editor-panel {
+  width: 380px;
+  flex-shrink: 0;
+  background: var(--bg-panel);
+  border-right: 1px solid var(--border);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  overflow-y: auto;
+  max-height: 100vh;
+}
+
+.editor-header h1 {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 900;
+  color: var(--text-main);
+}
+
+.editor-header .subtitle {
+  margin: 4px 0 0;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.panel-section {
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.panel-section:first-child {
+  border-top: none;
+  padding-top: 0;
+}
+
+.section-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.section-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+.link-btn {
+  background: none;
+  border: none;
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 2px 4px;
+}
+
+.link-btn:hover {
+  text-decoration: underline;
+}
+
+/* Selector de plantillas */
+.sku-search-wrap {
+  position: relative;
+}
+
+.sku-search-input {
+  width: 100%;
+  padding: 9px 28px 9px 10px;
+  border: 1.5px solid #94a3b8;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--text-main);
+  background: #ffffff;
+}
+
+.sku-search-input:focus {
+  outline: 2px solid rgba(200, 16, 46, 0.25);
+  border-color: var(--accent);
+}
+
+.sku-clear-btn {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  cursor: pointer;
+  line-height: 1;
+}
+
+.sku-dropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  max-height: 240px;
+  overflow-y: auto;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  box-shadow: 0 12px 24px rgba(15, 23, 42, 0.14);
+  z-index: 20;
+}
+
+.sku-option {
+  width: 100%;
+  text-align: left;
+  border: none;
+  border-bottom: 1px solid #f1f5f9;
+  background: #ffffff;
+  padding: 8px 10px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sku-option:hover,
+.sku-option.selected {
+  background: #fff1f2;
+}
+
+.sku-option-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sku-code {
+  font-size: 0.78rem;
+  font-weight: 900;
+  color: var(--accent);
+}
+
+.sku-price {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.sku-option-name {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sku-empty {
+  padding: 10px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.sku-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.sku-chip {
+  padding: 3px 7px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: var(--text-main);
+  font-size: 0.7rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sku-chip:hover {
+  border-color: #94a3b8;
+}
+
+.sku-chip.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.discount-box {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.discount-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.discount-base-price {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.discount-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.discount-pill {
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: var(--text-main);
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.discount-pill:hover {
+  border-color: #94a3b8;
+}
+
+.discount-pill.active {
+  background: #111111;
+  border-color: #111111;
+  color: #ffffff;
+}
+
+.discount-pill.suggested:not(.active) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.custom-discount-row {
+  display: flex;
+  gap: 6px;
+}
+
+.custom-discount-row input {
+  flex: 1;
+  padding: 6px 8px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 0.78rem;
+}
+
+.custom-discount-row button {
+  padding: 6px 10px;
+  border: none;
+  border-radius: 6px;
+  background: #1e293b;
+  color: #ffffff;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.custom-discount-row button:hover {
+  background: #0f172a;
+}
+
+.template-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.template-btn {
+  text-align: left;
+  padding: 9px 10px;
+  border-radius: 8px;
+  border: 1.5px solid var(--border);
+  background: #f8fafc;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  transition: all 0.15s ease;
+}
+
+.template-btn:hover {
+  border-color: #94a3b8;
+}
+
+.template-btn.active {
+  border-color: var(--accent);
+  background: #fff1f2;
+}
+
+.tpl-title {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.tpl-meta {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+
+/* Formulario */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.form-group label {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 0.88rem;
+  color: var(--text-main);
+  background: #fff;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+  outline: 2px solid rgba(200, 16, 46, 0.25);
+  border-color: var(--accent);
+}
+
+.form-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.toggles-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  margin-top: 4px;
+}
+
+.checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: var(--text-main);
+  cursor: pointer;
+  user-select: none;
+}
+
+/* Calibración */
+.hint-text {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  line-height: 1.35;
+}
+
+.cal-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.cal-control {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.76rem;
+}
+
+.cal-buttons {
+  display: flex;
+  gap: 6px;
+}
+
+.cal-buttons button {
+  flex: 1;
+  padding: 5px 6px;
+  border: 1px solid #cbd5e1;
+  border-radius: 5px;
+  background: #fff;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cal-buttons button:hover {
+  background: #f1f5f9;
+}
+
+/* Botón imprimir */
+.print-btn {
+  width: 100%;
+  padding: 12px 16px;
+  border: none;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.print-btn:hover {
+  background: var(--accent-dark);
+}
+
+.print-tip {
+  margin: 0;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+/* ================= ÁREA DE PREVIEW ================= */
+.preview-stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.preview-toolbar {
+  background: #fff;
+  border-bottom: 1px solid var(--border);
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.toolbar-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.toolbar-info strong {
+  font-size: 0.92rem;
+}
+
+.toolbar-info span {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.toolbar-controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.zoom-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+}
+
+.zoom-control button {
+  width: 26px;
+  height: 26px;
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  border-radius: 5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.preview-canvas-container {
+  flex: 1;
+  overflow: auto;
+  padding: 24px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+/* ================= HOJA FÍSICA EN MM ================= */
+.flyer-scale-wrapper {
+  flex-shrink: 0;
+}
+
+.flyer-sheet {
+  position: relative;
+  background: #ffffff;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.16);
+  overflow: hidden;
+}
+
+/* ================= GUÍA VISUAL (SOLO PANTALLA) ================= */
+.flyer-guide-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Guía Chico: Producto Estrella */
+.guide-chico-bg {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #c8102e;
+}
+
+.guide-chico-header {
+  position: absolute;
+  top: 4mm;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10mm;
+}
+
+.guide-star {
+  color: #fde047;
+  font-size: 22mm;
+  line-height: 1;
+}
+
+.guide-chico-titles {
+  text-align: center;
+  line-height: 0.95;
+}
+
+.guide-chico-sub {
+  color: #ffffff;
+  font-size: 9mm;
+  font-weight: 500;
+  letter-spacing: 0.5mm;
+}
+
+.guide-chico-main {
+  color: #fde047;
+  font-size: 16mm;
+  font-weight: 900;
+  letter-spacing: 0.5mm;
+}
+
+.guide-white-window {
+  position: absolute;
+  background: #ffffff;
+  border-radius: 3mm;
+  outline: 1.5px dashed #3b82f6;
+}
+
+.guide-white-window-grande {
+  border-radius: 0;
+}
+
+.guide-dim-badge {
+  position: absolute;
+  top: -5.5mm;
+  right: 1mm;
+  background: #2563eb;
+  color: #fff;
+  font-size: 3mm;
+  font-weight: 700;
+  padding: 0.6mm 2mm;
+  border-radius: 1mm;
+}
+
+.guide-chico-footer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 18mm;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.guide-ace-pill {
+  background: #ffffff;
+  color: #c8102e;
+  font-weight: 900;
+  font-size: 4.5mm;
+  padding: 2.5mm 6mm;
+  border-radius: 3mm 3mm 0 0;
+}
+
+/* Guía Grande: Lo que buscás al mejor precio */
+.guide-grande-bg {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: #ffffff;
+}
+
+.guide-grande-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 58mm;
+  background: #c8102e;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1.5mm solid #fde047;
+}
+
+.guide-grande-sub {
+  color: #ffffff;
+  font-size: 10mm;
+  font-weight: 700;
+}
+
+.guide-grande-main {
+  color: #fde047;
+  font-size: 18mm;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.guide-grande-footer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 44mm;
+  padding: 0 10mm 8mm;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.guide-ace-red {
+  background: #c8102e;
+  color: #ffffff;
+  font-weight: 900;
+  font-size: 5mm;
+  padding: 4mm 6mm;
+  border-radius: 2mm;
+}
+
+.guide-cuota-zero {
+  background: #e2e8f0;
+  color: #1e293b;
+  font-weight: 900;
+  font-size: 4.2mm;
+  padding: 4mm 6mm;
+  border-radius: 2mm;
+}
+
+/* ================= CONTENIDO IMPRIMIBLE EN NEGRO ================= */
+.printable-box {
+  position: absolute;
+  z-index: 2;
+  color: #111111;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.flyer-top-section {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 3mm;
+  width: 100%;
+}
+
+.flyer-price-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  flex: 1;
+}
+
+.flyer-badge-wrap {
+  margin-bottom: 1mm;
+}
+
+.flyer-ahora-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 0.92;
+}
+
+.flyer-ahora-label {
+  font-weight: 400;
+  color: #111111;
+}
+
+.flyer-main-price {
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  display: inline-flex;
+  align-items: baseline;
+  white-space: nowrap;
+  line-height: 0.88;
+}
+
+.flyer-currency {
+  font-size: 0.72em;
+  margin-right: 0.14em;
+  font-weight: 900;
+}
+
+.flyer-int {
+  font-weight: 900;
+}
+
+.flyer-dec {
+  font-size: 0.52em;
+  font-weight: 900;
+  align-self: flex-start;
+  margin-top: 0.08em;
+}
+
+.flyer-antes-row {
+  display: flex;
+  align-items: baseline;
+  gap: 2.2mm;
+  margin-top: 1.5mm;
+}
+
+.flyer-antes-label {
+  font-weight: 400;
+}
+
+.flyer-antes-price {
+  font-weight: 900;
+}
+
+/* Columna derecha: 12 CUminiTAS */
+.flyer-installments-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex-shrink: 0;
+}
+
+.minicuotas-logo {
+  display: block;
+  object-fit: contain;
+}
+
+.logo-bw {
+  filter: grayscale(100%) contrast(160%);
+}
+
+.installment-price-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 1.2mm;
+  line-height: 0.9;
+}
+
+.installment-prefix {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.05;
+  gap:4mm;
+}
+
+.installment-desde {
+  font-weight: 400;
+}
+
+.installment-bs {
+  font-weight: 900;
+}
+
+.installment-amount {
+  display: inline-flex;
+  align-items: flex-start;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 0.85;
+}
+
+.installment-dec {
+  font-size: 0.54em;
+  margin-top: 0.05em;
+}
+
+/* Parte inferior: Descripción y SKU */
+.flyer-bottom-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8mm;
+  width: 100%;
+}
+
+.flyer-product-title {
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  word-break: break-word;
+}
+
+.flyer-sku {
+  font-weight: 400;
+  color: #111111;
+}
+
+/* ================= AJUSTES ESPECÍFICOS: CHICO (15,8 × 7,6 cm) ================= */
+.layout-chico {
+  justify-content: center;
+  gap: 3.0mm;
+}
+
+.layout-chico.variant-regular {
+  gap: 10mm;
+}
+
+.layout-chico .flyer-top-section {
+  justify-content: space-between;
+  align-items: center;
+  padding-inline: 9mm;
+  gap: 6mm;
+}
+
+.layout-chico .flyer-price-col {
+  flex: 0 1 auto;
+}
+
+.layout-chico .flyer-ahora-label {
+  font-size: 10pt;
+  margin-bottom: 0.6mm;
+}
+
+.layout-chico .flyer-antes-label {
+  font-size: 10.5pt;
+}
+
+.layout-chico .flyer-antes-price {
+  font-size: 15.5pt;
+}
+
+.layout-chico .flyer-installments-col {
+  align-items: flex-start;
+}
+
+.layout-chico.variant-discount .flyer-installments-col {
+  margin-top: 2mm;
+}
+
+.layout-chico .minicuotas-logo {
+  width: 34mm;
+  height: auto;
+  margin-bottom: 1mm;
+}
+
+.layout-chico .installment-desde {
+  font-size: 9.5pt;
+}
+
+.layout-chico .installment-bs {
+  font-size: 19pt;
+}
+
+.layout-chico .installment-amount {
+  font-size: 33pt;
+}
+
+.layout-chico .flyer-bottom-section {
+  padding-inline: 4mm;
+}
+
+.layout-chico .flyer-sku {
+  font-size: 11pt;
+}
+
+.layout-chico.variant-discount .flyer-badge-wrap {
+  margin-left: 3mm;
+}
+
+/* ================= AJUSTES ESPECÍFICOS: GRANDE (21 × 15,2 / 13 cm) =================
+   Puedes ajustar fácilmente las posiciones en milímetros (mm) cambiando estas variables:
+   - --grande-precio-arriba: baja o sube el precio principal (más mm = más abajo)
+   - --grande-precio-izq:    mueve el precio a la derecha (+) o izquierda (-)
+   - --grande-cuotas-arriba: sube o baja el bloque 12 CUminiTAS
+   - --grande-cuotas-der:    distancia de 12 CUminiTAS desde el borde derecho
+   - --grande-burbuja-arriba / --grande-burbuja-izq: posición de la burbuja % Ahorro
+================================================================================== */
+.layout-grande {
+  --grande-precio-arriba: 32mm;
+  --grande-precio-izq: 0mm;
+  --grande-cuotas-arriba: 3mm;
+  --grande-cuotas-der: 10mm;
+  --grande-burbuja-arriba: 0mm;
+  --grande-burbuja-izq: 12mm;
+}
+
+.layout-grande.variant-discount {
+  --grande-precio-arriba: 34mm;
+}
+
+.layout-grande .flyer-top-section {
+  position: relative;
+  display: block;
+  width: 100%;
+  flex: 1;
+}
+
+.layout-grande .flyer-price-col {
+  width: 100%;
+  align-items: center;
+  margin-top: var(--grande-precio-arriba);
+  transform: translateX(var(--grande-precio-izq));
+}
+
+.layout-grande .flyer-ahora-block {
+  align-items: flex-start;
+}
+
+.layout-grande .flyer-ahora-label {
+  font-size: 15pt;
+  margin-bottom: 1.5mm;
+}
+
+.layout-grande .flyer-antes-row {
+  margin-top: 3mm;
+  flex-direction: row;
+  align-items: baseline;
+  gap: 3mm;
+}
+
+.layout-grande .flyer-antes-label {
+  font-size: 15pt;
+}
+
+.layout-grande .flyer-antes-price {
+  font-size: 28pt;
+}
+
+.layout-grande .flyer-installments-col {
+  position: absolute;
+  top: var(--grande-cuotas-arriba);
+  right: 0;
+  margin-top: 0;
+  align-items: flex-end;
+}
+
+.layout-grande .minicuotas-logo {
+  width: 50mm;
+  height: auto;
+  margin-bottom: 1.5mm;
+}
+
+.layout-grande .installment-desde {
+  font-size: 12pt;
+}
+
+.layout-grande .installment-bs {
+  font-size: 20pt;
+}
+
+.layout-grande .installment-amount {
+  font-size: 40pt;
+}
+
+.layout-grande .flyer-sku {
+  font-size: 12pt;
+  margin-top: 1mm;
+}
+
+.layout-grande.variant-discount .flyer-badge-wrap {
+  position: absolute;
+  top: var(--grande-burbuja-arriba);
+  left: 0;
+  margin-bottom: 0;
+}
+
+/* ================= RESPONSIVE PANTALLA PEQUEÑA ================= */
+@media (max-width: 900px) {
+  .app-shell {
+    flex-direction: column;
+  }
+
+  .editor-panel {
+    width: 100%;
+    max-height: none;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+}
+
+/* ================= REGLAS DE IMPRESIÓN 1:1 EXACTA ================= */
+@media print {
+  html,
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .app-shell,
+  .preview-stage,
+  .preview-canvas-container {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+  }
+
+  .flyer-scale-wrapper {
+    width: auto !important;
+    height: auto !important;
+  }
+
+  .flyer-sheet {
+    transform: none !important;
+    box-shadow: none !important;
+    margin: 0 !important;
+    page-break-after: avoid !important;
+    break-after: avoid !important;
+  }
+}
